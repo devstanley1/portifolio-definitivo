@@ -1,0 +1,34 @@
+name: Unzip portfolio (temporario)
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descompactar na raiz e limpar
+        run: |
+          set -e
+          unzip -l portfolio-stanley.zip | head -n 80
+          rm -rf /tmp/unzip && mkdir -p /tmp/unzip
+          unzip -o portfolio-stanley.zip -d /tmp/unzip
+          src=/tmp/unzip
+          if [ ! -f "$src/index.html" ]; then
+            inner=$(find "$src" -mindepth 1 -maxdepth 1 -type d | head -n 1)
+            if [ -n "$inner" ] && [ -f "$inner/index.html" ]; then src="$inner"; fi
+          fi
+          test -f "$src/index.html"
+          cp -a "$src"/. .
+          rm -f portfolio-stanley.zip
+          rm -f assets/img/projects/proj_capitafycrm.png
+          rm -f .github/workflows/unzip-portfolio.yml
+          grep -ri "capitafy" index.html projeto.html assets/js assets/css 2>/dev/null && echo "AVISO: ainda ha referencia a Capitafy" || echo "OK: sem Capitafy nos arquivos principais"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "feat: atualizar portfolio com 19 projetos (sem Capitafy CRM)"
+          git push
