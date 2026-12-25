@@ -80,12 +80,15 @@
       var gh = p.github
         ? '<a class="btn btn-ghost" href="' + esc(p.github) + '" target="_blank" rel="noopener" aria-label="Código de ' + esc(p.nome) + ' no GitHub">' + ghIcon + "GitHub</a>"
         : "";
+      var live = p.live
+        ? '<a class="btn btn-primary" href="' + esc(p.live) + '" target="_blank" rel="noopener">Visualizar ao Vivo</a>'
+        : "";
       return '<article class="proj" data-cat="' + esc(p.cat) + '">' +
         '<div class="proj-img"><img src="assets/img/projects/proj_' + esc(p.id) + '.png" alt="Tela do projeto ' + esc(p.nome) + '" loading="lazy">' + (p.destaque ? star : "") + "</div>" +
         '<div class="proj-body"><div class="chips">' + chips + "</div>" +
         "<h3>" + esc(p.nome) + "</h3><p>" + esc(p.desc) + "</p>" +
         '<div class="proj-actions">' +
-          '<a class="btn btn-primary" href="' + esc(p.live) + '" target="_blank" rel="noopener">Visualizar ao Vivo</a>' +
+          live +
           '<a class="btn btn-ghost" href="projeto.html?id=' + encodeURIComponent(p.id) + '">Detalhes</a>' + gh +
         "</div></div></article>";
     }).join("");
